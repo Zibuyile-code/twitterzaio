@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Twitter Clone — Timeline</title>
+		<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231da1f2'/%3E%3Ctext x='50%25' y='24' text-anchor='middle' font-family='Segoe UI Emoji, Segoe UI Symbol, Apple Color Emoji, Noto Color Emoji, Segoe UI, Roboto, Arial' font-size='18' fill='white'%3E🙂%3C/text%3E%3Ctext x='50%25' y='46' text-anchor='middle' font-family='Segoe UI, Roboto, Arial' font-size='18' font-weight='700' fill='white'%3EZ.P%3C/text%3E%3C/svg%3E" />
+		<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231da1f2'/%3E%3Ctext x='50%25' y='24' text-anchor='middle' font-family='Segoe UI Emoji, Segoe UI Symbol, Apple Color Emoji, Noto Color Emoji, Segoe UI, Roboto, Arial' font-size='18' fill='white'%3E🙂%3C/text%3E%3Ctext x='50%25' y='46' text-anchor='middle' font-family='Segoe UI, Roboto, Arial' font-size='18' font-weight='700' fill='white'%3EZ.P%3C/text%3E%3C/svg%3E" />
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">TwitterClone</div>
+		<div class="search">
+			<input aria-label="Search" placeholder="Search" />
+		</div>
+		<div class="controls">
+			<button id="themeToggle" title="Toggle dark mode">🌙</button>
+			<button id="loginBtn">Log in</button>
+		</div>
+	</header>
+
+	<main class="layout">
+		<aside class="sidebar">
+			<nav>
+				<ul>
+					<li class="active" data-route="home" role="button" tabindex="0" aria-current="page">Home</li>
+					<li data-route="explore" role="button" tabindex="0">Explore</li>
+					<li data-route="notifications" role="button" tabindex="0">Notifications</li>
+					<li data-route="messages" role="button" tabindex="0">Messages</li>
+				</ul>
+			</nav>
+			<section class="profile-card">
+				<img src="https://via.placeholder.com/48" alt="" />
+				<div>
+					<strong>Guest</strong>
+					<div class="muted">@guest</div>
+				</div>
+				<button id="composeBtn">Tweet</button>
+			</section>
+		</aside>
+
+		<section class="timeline">
+			<article class="tweet-box">
+				<textarea id="tweetInput" maxlength="280" placeholder="What's happening?"></textarea>
+				<div class="input-hint" id="tweetError" role="status" aria-live="polite"></div>
+				<div class="tweet-actions">
+					<div class="char-count" id="charCount">280</div>
+					<button id="postTweet">Tweet</button>
+				</div>
+			</article>
+
+			<section id="tweets"></section>
+		</section>
+
+		<!-- Explore Page -->
+		<section id="explorePage" class="explore hidden" aria-label="Explore">
+			<header>
+				<h2>Explore</h2>
+			</header>
+			<p class="muted">Discover what's happening right now.</p>
+			<section class="trends">
+				<header>
+					<h3>Trending now</h3>
+				</header>
+				<ul id="exploreTrends"></ul>
+			</section>
+		</section>
+
+		<aside class="trending">
+			<section class="trends">
+				<header>
+					<h3>Trends for you</h3>
+				</header>
+				<ul id="trendingList"></ul>
+			</section>
+		</aside>
+	</main>
+
+	<!-- Login Modal (Cursor-assisted) -->
+	<div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+		<div class="modal-content">
+			<h2 id="loginTitle">Sign in</h2>
+			<form id="loginForm">
+				<label>
+					<input id="username" placeholder="Username" required />
+				</label>
+				<label>
+					<input id="password" type="password" placeholder="Password" required />
+				</label>
+				<div class="modal-actions">
+					<button type="submit">Sign in</button>
+					<button type="button" id="closeLogin">Cancel</button>
+				</div>
+			</form>
+		</div>
+	</div>
+
+	<!-- Compose Modal (Cursor-assisted) -->
+	<div id="composeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+		<div class="modal-content">
+			<h2 id="composeTitle">Compose new Tweet</h2>
+			<textarea id="composeInput" maxlength="280" placeholder="What's happening?"></textarea>
+			<div class="input-hint" id="composeError" role="status" aria-live="polite"></div>
+			<div class="modal-actions">
+				<button id="composePost">Tweet</button>
+				<button id="closeCompose">Cancel</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="app.js"></script>
+</body>
+</html>
